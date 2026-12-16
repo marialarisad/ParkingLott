@@ -1,25 +1,28 @@
-<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
-
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <t:pageTemplate pageTitle="Cars">
     <h1>Cars</h1>
+    <for method="POST" actions="${pageContext.request.contextPath}/Cars">
+    <a href="${pageContext.request.contextPath}/AddCar" class="btn btn-primary btn-lg">Add Car</a>
+    <button class="btn btn-danger" type="submit">Delete Cars</button>
     <div class="container text-center">
-        <div class="row font-weight-bold">
-            <div class="col">Car</div>
-            <div class="col">Spot</div>
-            <div class="col">Owner</div>
+        <c:forEach var="car" items="${cars}">
+        <div class="col">
+            <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
         </div>
         <div class="row">
-            <div class="col">Car 1</div>
-            <div class="col">Spot 1</div>
-            <div class="col">User 1</div>
+        <div class="col">
+        <input type="checkbox" name="car_ids" value="${car.id}" />
         </div>
-        <div class="row">
-            <div class="col">Car 2</div>
-            <div class="col">Spot 2</div>
-            <div class="col">User 2</div>
+        <dic class="col">
+        ${car.parkingSpot}
+        </div>
+        <div class="col">
+        ${car.ownerName}
         </div>
     </div>
-
-    <h5 class="mt-4">Free parking spots: ${numberOfFreeParkingSpots}</h5>
+    </c:forEach>
+    <h5>Free parking spots: ${numberOfFreeParkingSpots}</h5>
 </t:pageTemplate>
+</form>
