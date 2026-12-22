@@ -1,7 +1,7 @@
 package com.parking.parkinglot.entities;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.Email;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -19,10 +19,8 @@ public class User {
     @OneToMany(mappedBy = "owner", orphanRemoval = true)
     private Set<Car> cars = new LinkedHashSet<>();
 
-    @Column(name = "email")
     private String email;
 
-    @Column(name = "username")
     private String username;
 
     public Set<Car> getCars() {
@@ -41,6 +39,8 @@ public class User {
         this.password = password;
     }
 
+    @Email
+    @Column(unique = true, nullable = false, length = 100)
     public String getEmail() {
         return email;
     }
@@ -49,6 +49,8 @@ public class User {
         this.email = email;
     }
 
+    @Basic
+    @Column(unique = true, nullable = false, length = 100)
     public String getUsername() {
         return username;
     }
@@ -64,5 +66,4 @@ public class User {
     public void setId(Long id) {
         this.id = id;
     }
-
 }
